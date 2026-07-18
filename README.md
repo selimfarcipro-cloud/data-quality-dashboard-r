@@ -7,7 +7,7 @@ This project illustrates a typical **DataOps** use case: detecting,
 quantifying, and documenting data anomalies before integration into a
 data warehouse or an ETL/ELT pipeline.
 
-![Dashboard overview](images/dashboard_overview.png)
+![Interactive data quality dashboard interface showing charts and tables for completeness, duplicates, outliers, business rules, and quality score](images/dashboard_overview.png)
 
 ## Goal
 
@@ -113,23 +113,23 @@ a CI gate before loading into a PostgreSQL warehouse).
 **Missing-value rate by column** — output of the *Completeness* tab, driven
 by `check_completeness()`:
 
-![Completeness](images/completeness.png)
+![Bar chart and table summarizing missing value rates by column in the completeness analysis tab](images/completeness.png)
 
 **Outlier detection on `age`** — the *Outliers* tab lets you switch columns
 (age / GPA / credits); this is the age distribution, with the injected
 extreme values (-5, 0, 150, 999) clearly visible:
 
-![Outliers on age](images/outliers_age.png)
+![Outlier analysis tab showing age distribution histogram and a table of rows flagged as age outliers](images/outliers_age.png)
 
 **Business rule violations** — summary from the *Business Rules* tab, one
 bar per rule defined in `check_business_rules()`:
 
-![Business rules](images/business_rules.png)
+![Business rules summary chart showing counts of rule violations for data quality checks](images/business_rules.png)
 
 **Per-row quality score distribution** — the *Quality Score* tab, computed
 by `compute_quality_score()`:
 
-![Quality score distribution](images/quality_score.png)
+![Distribution of per-row quality scores with most rows near a perfect score](images/quality_score.png)
 
 ## Usage
 
